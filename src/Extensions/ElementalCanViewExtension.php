@@ -5,14 +5,15 @@ namespace Sunnysideup\ElementalCanView\Extensions;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\OptionsetField;
 use SilverStripe\Forms\TreeMultiselectField;
-use SilverStripe\ORM\DataExtension;
+
+use SilverStripe\Core\Extension;
 use SilverStripe\Security\Group;
 use SilverStripe\Security\InheritedPermissions;
 use SilverStripe\Security\Permission;
 use SilverStripe\Security\Security;
 use Sunnysideup\ElementalCanView\Api\PermissionCanViewListMaker;
 
-class ElementalCanViewExtension extends DataExtension
+class ElementalCanViewExtension extends Extension
 {
     /**
      * @var string
