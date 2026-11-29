@@ -117,7 +117,7 @@ class ElementalCanViewExtension extends Extension
 
         if (! Permission::check('SITETREE_GRANT_ACCESS')) {
             $fields->makeFieldReadonly($viewersOptionsField);
-            if (InheritedPermissions::ONLY_THESE_USERS === $owner->CanEditType) {
+            if (InheritedPermissions::ONLY_THESE_USERS === $owner->CanViewType) {
                 $fields->makeFieldReadonly($viewerGroupsField);
             } else {
                 $fields->removeByName('ViewerGroups');
