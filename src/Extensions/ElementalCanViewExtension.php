@@ -6,14 +6,6 @@ use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\OptionsetField;
 use SilverStripe\Forms\TreeMultiselectField;
 
-/**
-  * ### @@@@ START REPLACEMENT @@@@ ###
-  * WHY: automated upgrade
-  * OLD: SilverStripe\ORM\DataExtension
-  * NEW: SilverStripe\Core\Extension ...  (COMPLEX)
-  * EXP: Removed deprecated class SilverStripe\ORM\DataExtension - subclass SilverStripe\Core\Extension instead. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
-  * ### @@@@ STOP REPLACEMENT @@@@ ###
-  */
 use SilverStripe\Core\Extension;
 use SilverStripe\Security\Group;
 use SilverStripe\Security\InheritedPermissions;
@@ -21,7 +13,7 @@ use SilverStripe\Security\Permission;
 use SilverStripe\Security\Security;
 use Sunnysideup\ElementalCanView\Api\PermissionCanViewListMaker;
 
-class ElementalCanViewExtension extends DataExtension
+class ElementalCanViewExtension extends Extension
 {
     /**
      * @var string
