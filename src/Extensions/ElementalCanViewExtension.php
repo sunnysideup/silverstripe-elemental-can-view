@@ -15,10 +15,7 @@ use Sunnysideup\ElementalCanView\Api\PermissionCanViewListMaker;
 
 class ElementalCanViewExtension extends Extension
 {
-    /**
-     * @var string
-     */
-    private const NOT_LOGGED_IN_USERS = 'NotLoggedInUsers';
+    private const string NOT_LOGGED_IN_USERS = 'NotLoggedInUsers';
 
     private static $db = [
         'CanViewType' => "Enum('" .
@@ -64,14 +61,14 @@ class ElementalCanViewExtension extends Extension
 
         // check for any logged-in users
         if (InheritedPermissions::LOGGED_IN_USERS === $owner->CanViewType) {
-            if (! ($member && $member->ID)) {
+            if (!$member || !$member->ID) {
                 return false;
             }
         }
 
         // check for specific groups
         if (InheritedPermissions::ONLY_THESE_USERS === $owner->CanViewType) {
-            if (! ($member && $member->inGroups($owner->ViewerGroups()))) {
+            if (!$member || !$member->inGroups($owner->ViewerGroups())) {
                 return false;
             }
         }
@@ -88,35 +85,31 @@ class ElementalCanViewExtension extends Extension
         $fields->addFieldsToTab(
             'Root.Permissions',
             [
-                $viewersOptionsField = (new OptionsetField(
-                    'CanViewType',
-                    _t(__CLASS__ . '.ACCESSHEADER', 'Who can view this elemental block?')
-                ))
-                    ->setDescription('
+                $viewersOptionsField = OptionsetField::create('CanViewType', _t(self::class . '.ACCESSHEADER', 'Who can view this elemental block?'))->setDescription('
                         As an Administrator,
                         you can always see ALL blocks - no matter what - otherwise you could not edit them.'),
                 $viewerGroupsField = TreeMultiselectField::create(
                     'ViewerGroups',
-                    _t(__CLASS__ . '.VIEWERGROUPS', 'Viewer Groups'),
+                    _t(self::class . '.VIEWERGROUPS', 'Viewer Groups'),
                     Group::class
                 ),
             ]
         );
 
         $viewersOptionsSource = [
-            InheritedPermissions::ANYONE => _t(__CLASS__ . '.ACCESSANYONEWITHPAGEACCESS', 'Anyone who can view the parent page'),
-            self::NOT_LOGGED_IN_USERS => _t(__CLASS__ . '.ACCESSNOTLOGGEDIN', 'Logged-out users'),
-            InheritedPermissions::LOGGED_IN_USERS => _t(__CLASS__ . '.ACCESSLOGGEDIN', 'Logged-in users'),
+            InheritedPermissions::ANYONE => _t(self::class . '.ACCESSANYONEWITHPAGEACCESS', 'Anyone who can view the parent page'),
+            self::NOT_LOGGED_IN_USERS => _t(self::class . '.ACCESSNOTLOGGEDIN', 'Logged-out users'),
+            InheritedPermissions::LOGGED_IN_USERS => _t(self::class . '.ACCESSLOGGEDIN', 'Logged-in users'),
             InheritedPermissions::ONLY_THESE_USERS => _t(
-                __CLASS__ . '.ACCESSONLYTHESE',
+                self::class . '.ACCESSONLYTHESE',
                 'Only these groups (choose from list)'
             ),
         ];
         $viewersOptionsField->setSource($viewersOptionsSource);
 
-        if ($viewAllGroupsMap) {
+        if ($viewAllGroupsMap !== []) {
             $viewerGroupsField->setDescription(_t(
-                __CLASS__ . '.VIEWER_GROUPS_FIELD_DESC',
+                self::class . '.VIEWER_GROUPS_FIELD_DESC',
                 'Groups with global view permissions: {groupList}',
                 ['groupList' => implode(', ', array_values($viewAllGroupsMap))]
             ));
