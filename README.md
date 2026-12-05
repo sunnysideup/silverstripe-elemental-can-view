@@ -8,13 +8,11 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/elemental-can-view/d/monthly)](https://packagist.org/packages/sunnysideup/elemental-can-view)
 
 
-## Documentation
+## TL;DR
 
+you just need to install this and it should work out of the box.
 
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/elemental-can-view/classes.xhtml)
+THe only thing you may need to do is to say `MyElementalBlock.canView`
 
 
 ## Requirements
